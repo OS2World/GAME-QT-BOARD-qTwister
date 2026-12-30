@@ -1,4 +1,5 @@
 #include "qtwisterwidget.h"
+#include <QElapsedTimer>
 #include <QPainter>
 #include <QPen>
 #include <QBrush>
@@ -20,7 +21,7 @@ QTwisterWidget::QTwisterWidget(QWidget *parent) :
     m_twValue.Color = tcRed;
     m_twValue.Part = tpRightHand;
     //инициализируем генератор
-    qsrand(time(0));
+    srand(time(0));
     //обнуляем таймер
     m_Timerid = 0;
     m_TimerValue = 2000;
@@ -142,7 +143,7 @@ void QTwisterWidget::changeValue(TTwisterValue value) {
   */
 void QTwisterWidget::generate() {
     TTwisterValue twVal;
-    int randval = qrand() % 16;
+    int randval = rand() % 16;
     twVal.Color = TTwisterColors(randval % 4);
     twVal.Part = TTwisterParts(randval / 4);
     //проверяем, можно ли генерировать одно и то же значение подряд
@@ -150,7 +151,7 @@ void QTwisterWidget::generate() {
         //если нельзя, будем генерировать новый результат до тех пор,
         //пока он не станет отличен от старого
         while ((twVal.Color == m_twValue.Color) && (twVal.Part == m_twValue.Part)) {
-            randval = qrand() % 16;
+            randval = rand() % 16;
             twVal.Color = TTwisterColors(randval % 4);
             twVal.Part = TTwisterParts(randval / 4);
         }
@@ -308,7 +309,7 @@ void QTwisterWidget::animateArrow(int angle) {
     roundButton->setEnabled(false);
     m_Animation = true;
     int dA = (30 - m_Smoothness); //чем меньше угол, тем больше плавность
-    QTime time;
+    QElapsedTimer time;
     int i;
     for (i = m_Angle; i < angle; i += dA) {
         m_Angle = i;

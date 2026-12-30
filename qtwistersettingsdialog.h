@@ -1,7 +1,7 @@
 #ifndef QTWISTERSETTINGSDIALOG_H
 #define QTWISTERSETTINGSDIALOG_H
 
-#include <QtGui>
+#include <QtWidgets>
 #include <QWidget>
 #include <QDialog>
 #include <QLineEdit>

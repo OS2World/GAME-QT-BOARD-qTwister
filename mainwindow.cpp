@@ -1,7 +1,7 @@
 #include "mainwindow.h"
 #include <QHBoxLayout>
 #include <QMenu>
-#include <QSound>
+#include "QSound"
 #include "qtwistersettingsdialog.h"
 
 MainWindow::MainWindow(QWidget *parent)
